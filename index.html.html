@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fay - Content Writer & Language Learning Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #333;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: #f0f0f0;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #667eea;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Featured Works */
+        .featured {
+            padding: 4rem 0;
+            background: #f9f9f9;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .work-content {
+            padding: 2rem;
+        }
+
+        .work-content h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .work-content p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .work-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .work-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .work-link:hover {
+            gap: 1rem;
+        }
+
+        /* Content Platforms */
+        .platforms {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .platform-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .platform-card:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            transform: translateY(-5px);
+        }
+
+        .platform-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .platform-card h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .platform-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .platform-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .platform-link:hover {
+            color: #764ba2;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-email {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-email:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">✨ Fay</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#works">Works</a></li>
+                <li><a href="#platforms">Platforms</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Fay - Language Learning Specialist</h1>
+            <p class="tagline">BIPA Teacher & Content Writer | Polyglot Enthusiast</p>
+            <p class="hero-desc">
+                Creating engaging and educational language content across multiple platforms. 
+                With experience teaching BIPA (Bahasa Indonesia for Foreign Speakers) and a deep understanding of linguistics, 
+                I help audiences learn languages in a fun and effective way.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                <a href="https://medium.com/@fictionlinguist" target="_blank" class="btn btn-secondary">Read My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who Am I?</h3>
+                    <p>
+                        I'm Fay, a passionate BIPA (Bahasa Indonesia for Foreign Speakers) teacher with a strong background 
+                        in teaching and linguistic research. I believe that learning a language should be enjoyable and relevant 
+                        to real-world contexts.
+                    </p>
+                    <p>
+                        As a polyglot enthusiast, I understand the challenges and joys of learning new languages. This passion 
+                        drives me to create content that is not only informative but also engaging and inspiring for learners 
+                        at all levels.
+                    </p>
+                    <h3 style="margin-top: 2rem;">My Skills</h3>
+                    <div class="skills">
+                        <span class="skill-tag">Language Teaching</span>
+                        <span class="skill-tag">Content Writing</span>
+                        <span class="skill-tag">Linguistics</span>
+                        <span class="skill-tag">Video Content</span>
+                        <span class="skill-tag">Social Media</span>
+                        <span class="skill-tag">Language Learning</span>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Languages</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Months Social Media</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Articles & Videos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Works -->
+    <section class="featured" id="works">
+        <div class="container">
+            <h2 class="section-title">Featured Articles</h2>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-image">📚</div>
+                    <div class="work-content">
+                        <h3>Aphasia: When the Brain Struggles to Express Words</h3>
+                        <p>
+                            An in-depth exploration of aphasia - a language disorder caused by brain damage. 
+                            This article explains the different types of aphasia and their impact on language ability.
+                        </p>
+                        <div class="work-meta">
+                            <span>March 2025</span>
+                            <a href="https://medium.com/@fictionlinguist/aphasia-when-the-brain-struggles-to-express-words-9db2df071ef2" target="_blank" class="work-link">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-image">🌏</div>
+                    <div class="work-content">
+                        <h3>Urdu Language: History and Origins</h3>
+                        <p>
+                            Learn the fascinating story behind the Urdu language - a language rich with the history of 
+                            Bollywood and Indo-Pakistani culture. Discover its unique connections to other languages.
+                        </p>
+                        <div class="work-meta">
+                            <span>November 2024</span>
+                            <a href="https://medium.com/@fictionlinguist/urdu-language-history-and-origins-297270aaeac5" target="_blank" class="work-link">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-image">💭</div>
+                    <div class="work-content">
+                        <h3>The Aftermath of a Language Class: Frustration and Growth</h3>
+                        <p>
+                            A personal reflection on the experience of teaching and learning languages. 
+                            This article shares emotional and psychological insights behind the language learning process.
+                        </p>
+                        <div class="work-meta">
+                            <span>November 2024</span>
+                            <a href="https://medium.com/@fictionlinguist/the-aftermath-of-a-language-class-ebf66cc5c38d" target="_blank" class="work-link">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Platforms -->
+    <section class="platforms" id="platforms">
+        <div class="container">
+            <h2 class="section-title">Follow Me</h2>
+            <div class="platform-grid">
+                <div class="platform-card">
+                    <div class="platform-icon">📹</div>
+                    <h3>YouTube</h3>
+                    <p>Educational video content about languages, learning tips, and cultural insights from a linguistic perspective.</p>
+                    <a href="https://www.youtube.com/@fictionlinguist" target="_blank" class="platform-link">Subscribe →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-icon">🎵</div>
+                    <h3>TikTok</h3>
+                    <p>Short-form, fun and engaging content about language and viral-worthy linguistic facts.</p>
+                    <a href="https://www.tiktok.com/@fictionlinguist" target="_blank" class="platform-link">Follow →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-icon">✍️</div>
+                    <h3>Medium</h3>
+                    <p>In-depth articles about language, linguistics, and BIPA teaching experiences with comprehensive insights.</p>
+                    <a href="https://medium.com/@fictionlinguist" target="_blank" class="platform-link">Read →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Professional updates, industry insights, and collaborations with language professionals worldwide.</p>
+                    <a href="https://www.linkedin.com/in/fidaamatullah/" target="_blank" class="platform-link">Connect →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container contact-content">
+            <h2>Interested in Collaborating?</h2>
+            <p>
+                I'm open to freelance projects in content writing, language teaching, 
+                and educational content creation. Let's create something amazing together!
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    📧 Email: <a href="mailto:fidaamatullah@gmail.com" class="contact-email">fidaamatullah@gmail.com</a>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@fictionlinguist" target="_blank">YouTube</a>
+                <a href="https://www.tiktok.com/@fictionlinguist" target="_blank">TikTok</a>
+                <a href="https://medium.com/@fictionlinguist" target="_blank">Medium</a>
+                <a href="https://www.linkedin.com/in/fidaamatullah/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fay - Language Learning Specialist. All rights reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.7;">Made with ✨ for language learners everywhere</p>
+        </div>
+    </footer>
+</body>
+</html>
